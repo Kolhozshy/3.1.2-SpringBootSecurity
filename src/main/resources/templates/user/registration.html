@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Create Account</h3>
+                </div>
+                <div class="card-body">
+                    <form th:method="POST" th:action="@{/user/registration}" th:object="${user}">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                Username
+                            </label>
+                            <input type="text" class="form-control"
+                                   th:classappend="${#fields.hasErrors('username')} ? 'is-invalid' : ''"
+                                   th:field="*{username}"
+                                   id="username"
+                                   placeholder="Enter username (2-30 characters)"
+                                   required
+                                   autocomplete="username"/>
+                            <div class="error-message" th:if="${#fields.hasErrors('username')}"
+                                 th:errors="*{username}">Username error</div>
+                            <small>2-30 characters, letters, spaces, hyphens and apostrophes only</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="age" class="form-label">
+                                Age
+                            </label>
+                            <input type="number" class="form-control"
+                                   th:classappend="${#fields.hasErrors('age')} ? 'is-invalid' : ''"
+                                   th:field="*{age}"
+                                   id="age"
+                                   placeholder="Enter age (0-150)"
+                                   min="0" max="150"
+                                   required
+                                   autocomplete="off"/>
+                            <div class="error-message" th:if="${#fields.hasErrors('age')}"
+                                 th:errors="*{age}">Age error</div>
+                            <small>Must be between 0 and 150 years</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                Password
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control"
+                                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                                       th:field="*{password}"
+                                       id="password"
+                                       placeholder="Enter password (min 4 characters)"
+                                       required
+                                       autocomplete="new-password"/>
+                                <button type="button" class="password-toggle-btn"
+                                        onclick="togglePassword()">
+                                    Show
+                                </button>
+                            </div>
+                            <div class="error-message" th:if="${#fields.hasErrors('password')}"
+                                 th:errors="*{password}">Password error</div>
+                            <small>Password must be at least 4 characters long</small>
+                        </div>
+
+                        <div class="mb-3" th:if="${param.success}">
+                            <div class="success-message text-center">
+                                Registration successful! Please login.
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                Create Account
+                            </button>
+                        </div>
+
+                        <a th:href="@{/user/login}" class="login-link">
+                            Already have an account? Login here
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword() {
+        const passwordField = document.getElementById('password');
+        const toggleBtn = document.querySelector('.password-toggle-btn');
+
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            toggleBtn.textContent = 'Hide';
+        } else {
+            passwordField.type = 'password';
+            toggleBtn.textContent = 'Show';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('username').focus();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update User</title>
+</head>
+<body>
+<h1>Edit User</h1>
+
+<form th:method="POST" th:action="@{/admin/update}" th:object="${user}">
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        <label for="username">Username *</label>
+        <input type="text" th:field="*{username}" id="username" placeholder="Enter username"/>
+        <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Username error</div>
+    </div>
+
+    <div>
+        <label for="age">Age</label>
+        <input type="number" th:field="*{age}" id="age" placeholder="Enter age" min="0" max="150"/>
+        <div th:if="${#fields.hasErrors('age')}" th:errors="*{age}">Age error</div>
+    </div>
+
+    <div>
+        <label for="password">Password</label>
+        <input type="password" th:field="*{password}" id="password" placeholder="Enter new password (leave empty to keep current)"/>
+        <small>Leave password field empty to keep current password</small>
+        <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</div>
+    </div>
+
+    <div>
+        <label>Roles</label>
+        <div th:each="role : ${allRoles}">
+            <input type="checkbox" th:value="${role.id}" th:id="'role_' + ${role.id}" name="roleIds"
+                   th:checked="${selectedRoleIds != null and selectedRoleIds.contains(role.id)}">
+            <label th:for="'role_' + ${role.id}" th:text="${role.name}">Role</label>
+        </div>
+    </div>
+
+    <div>
+        <button type="submit">Update User</button>
+        <a th:href="@{/admin}">Back to Users List</a>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const passwordField = document.getElementById('password');
+        if (passwordField) {
+            passwordField.addEventListener('focus', function () {
+                this.removeAttribute('placeholder');
+            });
+            passwordField.addEventListener('blur', function () {
+                if (this.value === '') {
+                    this.setAttribute('placeholder', 'Enter new password (leave empty to keep current)');
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

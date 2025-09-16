@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New User</title>
+</head>
+<body>
+<h1>Create New User</h1>
+
+<form th:method="POST" th:action="@{/admin}" th:object="${user}">
+    <!-- Username Field -->
+    <div>
+        <label for="username">Username *</label>
+        <input type="text" th:field="*{username}" id="username" placeholder="Enter username (2-30 characters)" required/>
+        <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Username error</div>
+    </div>
+
+    <!-- Age Field -->
+    <div>
+        <label for="age">Age</label>
+        <input type="number" th:field="*{age}" id="age" placeholder="Enter age (0-150)" min="0" max="150" required/>
+        <div th:if="${#fields.hasErrors('age')}" th:errors="*{age}">Age error</div>
+    </div>
+
+    <!-- Password Field -->
+    <div>
+        <label for="password">Password *</label>
+        <input type="password" th:field="*{password}" id="password" placeholder="Enter password (min 4 characters)" required/>
+        <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</div>
+        <small>Password must be at least 4 characters long</small>
+    </div>
+
+    <!-- Roles Selection -->
+    <div>
+        <label>Roles</label>
+        <div th:each="role : ${allRoles}">
+            <input type="checkbox" th:value="${role.id}" th:id="'role_' + ${role.id}" name="roleIds">
+            <label th:for="'role_' + ${role.id}" th:text="${role.name}">Role</label>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div>
+        <button type="submit">Create User</button>
+        <a th:href="@{/admin}">Back to Users List</a>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const passwordField = document.getElementById('password');
+        if (passwordField) {
+            passwordField.addEventListener('input', function() {
+                if (this.value.length > 0 && this.value.length < 4) {
+                    this.classList.add('is-invalid');
+                } else {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>User Profile</h3>
+                </div>
+                <div class="card-body">
+
+                    <div class="info-item">
+                        <div>
+                            <div>ID:</div>
+                            <div th:text="${user.id}">ID</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div>
+                            <div>Username:</div>
+                            <div th:text="${user.username}">Username</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div>
+                            <div>Age:</div>
+                            <div th:text="${user.age}">Age</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div>
+                            <div>Roles:</div>
+                            <div th:if="${user.roles != null and !user.roles.empty}">
+                                <span th:each="role : ${user.roles}">
+                                    <span th:text="${role.name}">Role</span>
+                                </span>
+                            </div>
+                            <div th:if="${user.roles == null or user.roles.empty}">
+                                No roles assigned
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <form th:action="@{/logout}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit">Logout</button>
+                        </form>
+
+                        <a th:href="@{/}">Back to Home</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+
