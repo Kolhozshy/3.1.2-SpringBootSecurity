@@ -13,9 +13,9 @@ import java.util.Set;
 
 @Component
 public class Initializer {
-    UserRepository userRepository;
-    PasswordEncoder passwordEncoder;
-    RoleRepository roleRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RoleRepository roleRepository;
 
     @Autowired
     public Initializer(UserRepository userRepository, PasswordEncoder passwordEncoder, RoleRepository roleRepository) {

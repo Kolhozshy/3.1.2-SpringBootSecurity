@@ -13,9 +13,9 @@ import java.util.Set;
 @Service
 public class AuthService {
 
-    UserRepository userRepository;
-    PasswordEncoder passwordEncoder;
-    RoleRepository roleService;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RoleRepository roleService;
 
 
     @Autowired

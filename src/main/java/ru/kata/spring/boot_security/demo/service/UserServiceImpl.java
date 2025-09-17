@@ -17,10 +17,10 @@ import java.util.Set;
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
 
-    UserRepository userRepository;
-    PasswordEncoder passwordEncoder;
-    RoleService roleService;
-    RoleRepository roleRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RoleService roleService;
+    private final RoleRepository roleRepository;
 
 
     @Autowired

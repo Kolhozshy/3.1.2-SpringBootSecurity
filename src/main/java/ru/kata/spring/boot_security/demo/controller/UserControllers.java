@@ -18,8 +18,8 @@ import java.security.Principal;
 @Controller
 @RequestMapping("/user")
 public class UserControllers {
-    AuthService registrationService;
-    UserRepository userRepository;
+    private final AuthService registrationService;
+    private final UserRepository userRepository;
 
     @Autowired
     public UserControllers(AuthService registrationService, UserRepository userRepository) {
